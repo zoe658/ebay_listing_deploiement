@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Générateur eBay</title>
+</head>
+<body>
+
+  <h1>Générateur eBay</h1>
+
+  <input id="input" placeholder="Tape ton produit">
+  <button onclick="generate()">Générer</button>
+
+  <pre id="result"></pre>
+
+  <script>
+    async function generate() {
+
+      const input = document.getElementById("input").value;
+
+      const res = await fetch("/generate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ input: input })
+      });
+
+      const data = await res.json();
+
+      document.getElementById("result").innerText = data.fiche;
+    }
+  </script>
+
+</body>
+</html>
